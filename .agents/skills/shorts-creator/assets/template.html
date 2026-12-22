@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-resolution="portrait" class="sc-shorts">
+  <head>
+    <meta charset="UTF-8" />
+    <title>@title</title>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand/brand-tokens.css" />
+    <link rel="stylesheet" href="assets/brand/brand-hud.css" />
+    <style>
+      @font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMonoNerdFont-Bold.ttf") format("truetype"); font-weight: 700; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1117; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0d1117; color: #e6edf3; font-family: "Noto Sans KR", sans-serif; word-break: keep-all; }
+      /* 쇼츠 버튼·제목에 가리지 않게 전체를 안전 영역으로 모은다. */
+      .scene { position: absolute; inset: 0; transform: translateY(50px) scale(0.9); transform-origin: 540px 250px; }
+      .sc-tab { font-size: 32px; }
+      .abs { position: absolute; }
+      .title { position: absolute; left: 80px; width: 920px; top: 250px; font-size: 72px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-align: center; }
+      .y { color: #ffc84a; }
+      .mono { font-family: "JetBrains Mono", "Noto Sans KR", monospace; font-weight: 700; }
+      .cap { position: absolute; left: 90px; width: 900px; top: 1176px; font-size: 42px; font-weight: 700; line-height: 1.35; text-align: center; }
+      .box { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #161b22; border: 3px solid #30363d; border-radius: 18px; font-size: 44px; font-weight: 700; line-height: 1.3; }
+      .box small { font-size: 32px; font-weight: 400; color: #c9d1d9; }
+      .win { left: 80px; width: 920px; }
+      .row { position: relative; height: 72px; display: flex; align-items: center; padding: 0 36px; font: 700 34px/1 "JetBrains Mono", "Noto Sans KR", monospace; white-space: pre; }
+      .hl { position: absolute; inset: 0; background: rgba(255, 200, 74, 0.16); border-left: 8px solid #ffc84a; transform-origin: left center; }
+      .ok { color: #56d364; }
+      .dim { color: #9aa4af; }
+      .down { position: absolute; left: 537px; width: 6px; background: #7d8590; transform-origin: center top; }
+      .down::after { content: ""; position: absolute; left: -11px; bottom: -4px; border-top: 20px solid #7d8590; border-left: 14px solid transparent; border-right: 14px solid transparent; }
+      .cell { position: absolute; height: 150px; width: 290px; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@total" data-width="1080" data-height="1920">
+      <audio id="vo" class="clip" src="assets/audio/narration.wav" data-start="0" data-duration="@audio" data-volume="1" data-track-index="10"></audio>
+
+      <!-- 장면을 여기에: <div id="s1" class="scene clip" data-start="@{1}" data-duration="@dur{1}" data-track-index="1">…</div> -->
+
+      <!-- @captions -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const Y = "#ffc84a", E = "#30363d";
+      const up = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, t);
+      const wipe = (s, t) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, t);
+      const grow = (s, t) => tl.fromTo(s, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "power2.out" }, t);
+      const type = (s, t, d) => tl.fromTo(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "none" }, t);
+      const mark = (s, t, c = Y) => tl.to(s, { borderColor: c, duration: 0.25 }, t);
+
+      // 장면 애니메이션을 여기에: up("#s1-t", @{1}); mark("#s1-a", @{1:강조할 말});
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

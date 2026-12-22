@@ -1,0 +1,22 @@
+# 생성물: 음성(목소리), 영상, 자막은 공개하지 않는다
+/output/
+/videos/
+*.wav
+*.m4a
+*.mp3
+*.mp4
+
+# 별도 약관이 있어 처음 실행할 때 내려받는다
+gsap.min.js
+
+# 비밀값과 개인 설정
+.env*
+.claude/settings.local.json
+
+# 도구가 만든 파일
+.DS_Store
+__pycache__/
+.ruff_cache/
+.hyperframes/
+node_modules/
+/.github/modernize/

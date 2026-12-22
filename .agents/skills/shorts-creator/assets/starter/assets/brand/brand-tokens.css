@@ -1,0 +1,79 @@
+/* 생존코딩(SurvivalCoding) 브랜드 디자인 토큰 v3 · Dark Editor
+ * Dark Editor + Single Yellow Accent (참고: 루트 BRAND.md)
+ */
+
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("../fonts/NotoSansKR-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("../fonts/NotoSansKR-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 1. 배경 & 서피스 */
+  --sc-ground: #0d1117;
+  --sc-panel: #161b22;
+  --sc-panel-deep: #11161d;
+  --sc-edge: #30363d;
+
+  /* 2. 잉크 */
+  --sc-ink: #e6edf3;
+  --sc-muted: #7d8590;
+  --sc-ink-soft: #c9d1d9;
+
+  /* 3. 포인트 (프레임당 하나만) */
+  --sc-accent: #ffc84a;
+  --sc-accent-soft: rgba(255, 200, 74, 0.16);
+  --sc-accent-tint: rgba(255, 200, 74, 0.08);
+
+  /* 4. 상태 표시 (테스트 결과 등 의미 표시에만) */
+  --sc-pass: #56d364;
+
+  /* 5. 코드 신택스 색 */
+  --sc-code-kw: #ff7b72;
+  --sc-code-type: #ffa657;
+  --sc-code-fn: #d2a8ff;
+  --sc-code-num: #79c0ff;
+  --sc-code-cm: #8b949e;
+  --sc-code-line-num: #6e7681;
+
+  /* 6. 타이포그래피 */
+  --sc-font-sans: "Noto Sans KR", sans-serif;
+  --sc-font-mono: "JetBrains Mono", monospace;
+
+  --sc-text-hero: 84px;
+  --sc-text-section: 48px;
+  --sc-text-body: 48px;
+  --sc-text-code: 34px;
+  --sc-text-label: 36px;
+  --sc-text-min: 28px;
+
+  /* 7. 레이아웃 (16:9 기본) */
+  --sc-pad-x: 120px;
+  --sc-pad-y: 84px;
+  --sc-radius-window: 18px;
+  --sc-radius-card: 16px;
+  --sc-code-row-h: 60px;
+}
+
+/* 9:16 쇼츠 세이프존 및 스케일 */
+:root.sc-shorts,
+[data-format="9:16"] {
+  --sc-text-hero: 72px;
+  --sc-text-section: 46px;
+  --sc-text-body: 42px;
+  --sc-text-code: 30px;
+  --sc-text-label: 34px;
+
+  --sc-pad-x: 64px;
+  --sc-pad-y: 220px;
+}

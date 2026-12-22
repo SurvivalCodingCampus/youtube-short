@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko" data-resolution="portrait" class="sc-shorts">
+  <head>
+    <meta charset="UTF-8" />
+    <title>도커 1분 설명</title>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand/brand-tokens.css" />
+    <link rel="stylesheet" href="assets/brand/brand-hud.css" />
+    <style>
+      @font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMonoNerdFont-Bold.ttf") format("truetype"); font-weight: 700; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1117; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0d1117; color: #e6edf3; font-family: "Noto Sans KR", sans-serif; word-break: keep-all; }
+      /* 쇼츠 버튼·제목에 가리지 않게 전체를 안전 영역으로 모은다. */
+      .scene { position: absolute; inset: 0; transform: translateY(50px) scale(0.9); transform-origin: 540px 250px; }
+      .sc-tab { font-size: 32px; }
+      .abs { position: absolute; }
+      .title { position: absolute; left: 80px; width: 920px; top: 250px; font-size: 72px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-align: center; }
+      .y { color: #ffc84a; }
+      .mono { font-family: "JetBrains Mono", "Noto Sans KR", monospace; font-weight: 700; }
+      .cap { position: absolute; left: 90px; width: 900px; top: 1176px; font-size: 42px; font-weight: 700; line-height: 1.35; text-align: center; }
+      .box { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #161b22; border: 3px solid #30363d; border-radius: 18px; font-size: 44px; font-weight: 700; line-height: 1.3; }
+      .box small { font-size: 32px; font-weight: 400; color: #c9d1d9; }
+      .win { left: 80px; width: 920px; }
+      .row { position: relative; height: 72px; display: flex; align-items: center; padding: 0 36px; font: 700 34px/1 "JetBrains Mono", "Noto Sans KR", monospace; white-space: pre; }
+      .hl { position: absolute; inset: 0; background: rgba(255, 200, 74, 0.16); border-left: 8px solid #ffc84a; transform-origin: left center; }
+      .ok { color: #56d364; }
+      .dim { color: #9aa4af; }
+      .down { position: absolute; left: 537px; width: 6px; background: #7d8590; transform-origin: center top; }
+      .down::after { content: ""; position: absolute; left: -11px; bottom: -4px; border-top: 20px solid #7d8590; border-left: 14px solid transparent; border-right: 14px solid transparent; }
+      .cell { position: absolute; height: 150px; width: 290px; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@total" data-width="1080" data-height="1920">
+      <audio id="vo" class="clip" src="assets/audio/narration.wav" data-start="0" data-duration="@audio" data-volume="1" data-track-index="10"></audio>
+
+      <!-- 1. 내 컴퓨터에선 되는데 -->
+      <div id="s1" class="scene clip" data-start="@{1}" data-duration="@dur{1}" data-track-index="1">
+        <div id="s1-t" class="title">왜 서버에선<br />안 될까?</div>
+        <div id="s1-a" class="sc-window win" style="top:510px;height:310px">
+          <div class="sc-titlebar"><span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span><div class="sc-tab" style="font-family:'Noto Sans KR';font-weight:700">내 컴퓨터</div></div>
+          <div class="row" style="margin-top:36px">$ java -jar app.jar</div>
+          <div id="s1-ok" class="row ok">✓ Started on port 8080</div>
+        </div>
+        <div id="s1-b" class="sc-window win" style="top:880px;height:310px">
+          <div class="sc-titlebar"><span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span><div class="sc-tab" style="font-family:'Noto Sans KR';font-weight:700">서버</div></div>
+          <div class="row" style="margin-top:36px">$ java -jar app.jar</div>
+          <div id="s1-err" class="row"><span id="s1-hl" class="hl"></span><span style="position:relative">UnsupportedClassVersionError</span></div>
+        </div>
+      </div>
+
+      <!-- 2. 환경 차이 -->
+      <div id="s2" class="scene clip" data-start="@{2}" data-duration="@dur{2}" data-track-index="1">
+        <div id="s2-t" class="title">범인은<br /><span class="y">환경 차이</span></div>
+        <div id="s2-h" class="abs" style="left:80px;top:530px;width:920px;height:110px">
+          <div class="cell" style="left:315px;height:110px">내 컴퓨터</div><div class="cell" style="left:630px;height:110px">서버</div>
+        </div>
+        <div id="s2-r1" class="box" style="left:80px;top:650px;width:920px;height:150px"><div class="cell" style="left:0">Java</div><div class="cell mono" style="left:312px">21</div><div class="cell mono" style="left:627px">17</div></div>
+        <div id="s2-r2" class="box" style="left:80px;top:830px;width:920px;height:150px"><div class="cell" style="left:0">라이브러리</div><div class="cell mono" style="left:312px">2.4</div><div class="cell mono" style="left:627px">1.9</div></div>
+        <div id="s2-r3" class="box" style="left:80px;top:1010px;width:920px;height:150px"><div class="cell" style="left:0">설정</div><div class="cell mono" style="left:312px">dev</div><div class="cell mono" style="left:627px">prod</div></div>
+      </div>
+
+      <!-- 3. 상자에 담기 -->
+      <div id="s3" class="scene clip" data-start="@{3}" data-duration="@dur{3}" data-track-index="1">
+        <div id="s3-t" class="title">앱 + 환경을<br />통째로</div>
+        <div id="s3-box" class="abs" style="left:140px;top:560px;width:800px;height:650px;border:8px solid #ffc84a;border-radius:28px;background:#11161d"></div>
+        <div id="s3-l" class="abs mono y" style="left:140px;top:1110px;width:800px;text-align:center;font-size:48px">Docker</div>
+        <div id="s3-1" class="box" style="left:200px;top:630px;width:320px;height:200px">앱<small class="mono">app.jar</small></div>
+        <div id="s3-2" class="box" style="left:560px;top:630px;width:320px;height:200px">Java<small class="mono">21</small></div>
+        <div id="s3-3" class="box" style="left:200px;top:870px;width:320px;height:200px">라이브러리<small class="mono">2.4</small></div>
+        <div id="s3-4" class="box" style="left:560px;top:870px;width:320px;height:200px">설정<small class="mono">ENV</small></div>
+      </div>
+
+      <!-- 4. Dockerfile → 이미지 → 컨테이너 -->
+      <div id="s4" class="scene clip" data-start="@{4}" data-duration="@dur{4}" data-track-index="1">
+        <div id="s4-t" class="title">딱 세 단어면 끝</div>
+        <div id="s4-1" class="box" style="left:190px;top:410px;width:700px;height:180px;font-size:56px"><span class="mono">Dockerfile</span><small>설계도</small></div>
+        <div id="s4-a1" class="down" style="top:604px;height:70px"></div>
+        <div id="s4-2" class="box" style="left:190px;top:690px;width:700px;height:180px;font-size:56px">이미지<small>설계도로 만든 결과물</small></div>
+        <div id="s4-a2" class="down" style="top:884px;height:70px"></div>
+        <div id="s4-3" class="box" style="left:190px;top:970px;width:700px;height:180px;font-size:56px">컨테이너<small>실행 중인 이미지</small></div>
+      </div>
+
+      <!-- 5. 붕어빵 -->
+      <div id="s5" class="scene clip" data-start="@{5}" data-duration="@dur{5}" data-track-index="1">
+        <div id="s5-t" class="title">붕어빵으로 치면</div>
+        <div id="s5-m" class="box" style="left:240px;top:400px;width:600px;height:340px;border-width:8px">
+          <svg width="400" height="233" viewBox="0 0 240 140" fill="#0d1117" stroke="#7d8590" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+          <span style="font-size:42px">틀 = 이미지</span>
+        </div>
+        <svg id="f1" class="abs" style="left:110px;top:765px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <svg id="f2" class="abs" style="left:410px;top:765px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <svg id="f3" class="abs" style="left:710px;top:765px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <svg id="f4" class="abs" style="left:110px;top:930px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <svg id="f5" class="abs" style="left:410px;top:930px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <svg id="f6" class="abs" style="left:710px;top:930px" width="260" height="152" viewBox="0 0 240 140" fill="#ffc84a" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"><path d="M20 70 C40 20 120 10 165 55 L222 22 C212 52 212 88 222 118 L165 85 C120 130 40 120 20 70Z" /><circle cx="60" cy="58" r="6" fill="#0d1117" /><path fill="none" d="M95 45 q14 25 0 50 M120 45 q14 25 0 50" /></svg>
+        <div id="s5-l" class="abs" style="left:80px;top:1115px;width:920px;text-align:center;font-size:42px;font-weight:700">붕어빵 = 컨테이너</div>
+      </div>
+
+      <!-- 6. 가상머신과 비교 -->
+      <div id="s6" class="scene clip" data-start="@{6}" data-duration="@dur{6}" data-track-index="1">
+        <div id="s6-t" class="title">가상머신과 뭐가 달라?</div>
+        <div id="s6-v">
+          <div class="abs" style="left:80px;top:440px;width:440px;text-align:center;font-size:44px;font-weight:700">가상머신</div>
+          <div class="box" style="left:80px;top:530px;width:440px;height:120px">앱</div>
+          <div id="s6-os" class="box" style="left:80px;top:670px;width:440px;height:220px">운영체제<small>통째로 하나 더</small></div>
+          <div class="box" style="left:80px;top:910px;width:440px;height:120px;font-size:38px">하이퍼바이저</div>
+        </div>
+        <div id="s6-c">
+          <div class="abs" style="left:560px;top:440px;width:440px;text-align:center;font-size:44px;font-weight:700">컨테이너</div>
+          <div class="box" style="left:560px;top:530px;width:210px;height:120px">앱</div>
+          <div class="box" style="left:790px;top:530px;width:210px;height:120px">앱</div>
+          <div class="box" style="left:560px;top:670px;width:440px;height:120px;font-size:38px">컨테이너 엔진</div>
+          <div id="s6-k" class="box" style="left:560px;top:810px;width:440px;height:220px">호스트 커널<small>다 같이 공유</small></div>
+        </div>
+        <div id="s6-r">
+          <div class="abs" style="left:80px;top:1085px;width:440px;text-align:center;font-size:38px;font-weight:700;line-height:1.4">운영체제부터<br />부팅</div>
+          <div class="abs" style="left:560px;top:1085px;width:440px;text-align:center;font-size:38px;font-weight:700;line-height:1.4">프로세스만<br />바로 시작</div>
+        </div>
+      </div>
+
+      <!-- 7. 명령어 -->
+      <div id="s7" class="scene clip" data-start="@{7}" data-duration="@dur{7}" data-track-index="1">
+        <div id="s7-t" class="title">명령어 두 줄</div>
+        <div id="s7-w" class="sc-window win" style="top:470px;height:640px">
+          <div class="sc-titlebar"><span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span><div class="sc-tab" style="font-weight:700">Terminal</div></div>
+          <div style="height:50px"></div>
+          <div class="row"><span id="s7-h1" class="hl"></span><span id="s7-c1" style="position:relative">$ docker build -t my-app .</span></div>
+          <div id="s7-o1" class="row ok">✓ my-app:latest</div>
+          <div style="height:70px"></div>
+          <div class="row"><span id="s7-h2" class="hl"></span><span id="s7-c2" style="position:relative">$ docker run -p 8080:8080 my-app</span></div>
+          <div id="s7-o2" class="row ok">✓ Started on port 8080</div>
+        </div>
+      </div>
+
+      <!-- 8. 어디서나, 단 CPU -->
+      <div id="s8" class="scene clip" data-start="@{8}" data-duration="@dur{8}" data-track-index="1">
+        <div id="s8-t" class="title">같은 이미지, 같은 환경</div>
+        <div id="s8-i" class="box" style="left:290px;top:440px;width:500px;height:150px"><span class="mono">my-app</span><small>이미지</small></div>
+        <div id="s8-a1" class="down" style="left:297px;top:610px;height:80px"></div>
+        <div id="s8-a2" class="down" style="left:777px;top:610px;height:80px"></div>
+        <div id="s8-1" class="box" style="left:80px;top:710px;width:440px;height:200px">내 컴퓨터<span class="ok" style="font-size:38px">✓ 실행</span></div>
+        <div id="s8-2" class="box" style="left:560px;top:710px;width:440px;height:200px">서버<span class="ok" style="font-size:38px">✓ 실행</span></div>
+        <div id="s8-w" class="sc-callout" style="left:80px;top:980px;width:920px;text-align:center"><b>CPU가 다르면?</b><br /><span class="mono" style="font-size:36px">arm64 ≠ amd64</span>
+          <div id="s8-p" class="mono" style="font-size:34px;margin-top:14px">--platform linux/amd64</div></div>
+      </div>
+
+      <!-- 9. 정리 -->
+      <div id="s9" class="scene clip" data-start="@{9}" data-duration="@dur{9}" data-track-index="1">
+        <div id="s9-k" class="abs mono" style="left:80px;top:560px;width:920px;text-align:center;font-size:60px">Docker</div>
+        <div id="s9-t" class="abs" style="left:80px;top:680px;width:920px;text-align:center;font-size:104px;font-weight:700;line-height:1.25;letter-spacing:-0.02em"><span class="y">환경까지</span><br />함께 배포</div>
+        <div id="s9-s" class="abs" style="left:80px;top:1020px;width:920px;text-align:center;font-size:38px;font-weight:700;color:#c9d1d9">Dockerfile → 이미지 → 컨테이너</div>
+      </div>
+
+      <!-- @captions -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const Y = "#ffc84a", E = "#30363d";
+      const up = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, t);
+      const wipe = (s, t) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, t);
+      const grow = (s, t) => tl.fromTo(s, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "power2.out" }, t);
+      const type = (s, t, d) => tl.fromTo(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "none" }, t);
+      const mark = (s, t, c = Y) => tl.to(s, { borderColor: c, duration: 0.25 }, t);
+
+      // 1
+      tl.fromTo("#s1-t", { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+      up("#s1-a", 0.05); up("#s1-ok", @{1:되는데});
+      up("#s1-b", @{1:서버에선}); up("#s1-err", @{1:왜}); wipe("#s1-hl", @{1:될까요});
+      // 2
+      up("#s2-t", @{2}); up("#s2-h", @{2:환경});
+      up("#s2-r1", @{2:자바}); up("#s2-r2", @{2:라이브러리도}); up("#s2-r3", @{2:설정도});
+      // 3
+      up("#s3-t", @{3});
+      pop("#s3-1", @{3:앱과}); pop("#s3-2", @{3:실행에}); pop("#s3-3", @{3:필요한}); pop("#s3-4", @{3:환경을});
+      tl.fromTo("#s3-box", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, @{3:상자});
+      up("#s3-l", @{3:통째로});
+      // 4
+      up("#s4-t", @{4}); up("#s4-1", @{4:설계도가}); mark("#s4-1", @{4:도커파일});
+      mark("#s4-1", @{4:설계도로}, E); grow("#s4-a1", @{4:설계도로}); up("#s4-2", @{4:결과물이}); mark("#s4-2", @{4:이미지});
+      mark("#s4-2", @{4:이미지를}, E); grow("#s4-a2", @{4:이미지를}); up("#s4-3", @{4:실행한}); mark("#s4-3", @{4:컨테이너});
+      // 5
+      up("#s5-t", @{5}); up("#s5-m", @{5:이미지는});
+      pop("#f1", @{5:컨테이너는}); up("#s5-l", @{5:붕어빵입니다});
+      ["#f2", "#f3", "#f4", "#f5", "#f6"].forEach((f, i) => pop(f, @{5:틀 하나로} + i * 0.28));
+      // 6
+      up("#s6-t", @{6}); up("#s6-v", @{6} + 0.2); mark("#s6-os", @{6:통째로});
+      up("#s6-c", @{6:컨테이너는}); mark("#s6-os", @{6:호스트의}, E); mark("#s6-k", @{6:호스트의});
+      up("#s6-r", @{6:가볍고});
+      // 7
+      up("#s7-t", @{7}); up("#s7-w", @{7} + 0.15);
+      wipe("#s7-h1", @{7:도커 빌드로}); type("#s7-c1", @{7:도커 빌드로}, 0.8); up("#s7-o1", @{7:만들고});
+      tl.to("#s7-h1", { opacity: 0, duration: 0.2 }, @{7:도커 런으로});
+      wipe("#s7-h2", @{7:도커 런으로}); type("#s7-c2", @{7:도커 런으로}, 0.8); up("#s7-o2", @{7:실행하면});
+      // 8
+      up("#s8-t", @{8}); up("#s8-i", @{8} + 0.15);
+      grow("#s8-a1", @{8:컴퓨터에서}); up("#s8-1", @{8:컴퓨터에서});
+      grow("#s8-a2", @{8:서버에서도}); up("#s8-2", @{8:서버에서도});
+      up("#s8-w", @{8:시피유}); up("#s8-p", @{8:이미지도});
+      // 9
+      up("#s9-k", @{9}); pop("#s9-t", @{9:환경까지}); up("#s9-s", @{9:기술});
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
